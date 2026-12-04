@@ -1,3 +1,11 @@
+const _idwthiModules = import.meta.glob<{ default: string }>(
+  "../assets/project7-images I Dont Want To Hear It/*.{jpg,jpeg,png,JPG,JPEG,PNG}",
+  { eager: true }
+);
+const idwthiImages: string[] = Object.entries(_idwthiModules)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([, m]) => m.default);
+
 const _booksModules = import.meta.glob<{ default: string }>(
   "../assets/project2-images/BOOKS/*.{jpg,png}",
   { eager: true }
@@ -193,6 +201,22 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: "i-dont-want-to-hear-it",
+    title: "I Don't Want To Hear It",
+    location: "Herndon, VA",
+    category: "interiors",
+    image: idwthiImages[0] ?? p6_dandelions,
+    images: idwthiImages.map((src) => ({ src, conceptWidth: true as const })),
+    description: "Crafting elevated home office spaces for a private residence.",
+    year: "2026",
+    details: [
+      { label: "Type", value: "Residential" },
+      { label: "Year", value: "2026" },
+      { label: "Site", value: "Herndon, VA" },
+    ],
+    referenceImageSrc: p1_2L,
+  },
   {
     id: "the-adaptive-frame",
     title: "The Adaptive Frame",
