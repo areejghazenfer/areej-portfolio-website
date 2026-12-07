@@ -16,7 +16,6 @@ interface Answers {
 type ScreenId = 's1'|'s2'|'s3'|'s4'|'s5a'|'s5b'|'s6'|'s7a'|'s7b'|'s8'|'s9'|'s10'|'confirm';
 
 
-const ROOMS_MULTI = ['Living room','Family room','Primary bedroom','Bedroom','Dining room','Home office','Kitchen','Basement','Nursery or kids’ room','Whole home','Other'];
 
 const BLANK: Answers = {firstName:'',lastName:'',email:'',phone:'',address:'',scope:'',room:'',rooms:[],changeType:'',budget:'',timeline:'',howHeard:'',howHeardOther:'',notes:''};
 
@@ -110,14 +109,8 @@ export default function BookingForm() {
   }
 
   // ── Rooms (multi) ─────────────────────────────────────────────────────────
-  function toggleRoom(r: string) {
-    setA(a => {
-      const rooms = a.rooms.includes(r) ? a.rooms.filter(x=>x!==r) : [...a.rooms, r];
-      return {...a, rooms};
-    });
-  }
   function go5b() {
-    if (A.rooms.length < 2) return;
+    if (!A.rooms[0]?.trim()) return;
     goTo('s6',6);
   }
 
@@ -342,18 +335,20 @@ export default function BookingForm() {
           {screen === 's5b' && (
             <>
               <h2 className={S.qHead}>Which rooms?</h2>
-              <p className={S.qHint}>Select at least two.</p>
-              <div className="flex flex-col gap-2.5">
-                {ROOMS_MULTI.map(r => (
-                  <Card key={r} label={r} selected={A.rooms.includes(r)} onClick={()=>toggleRoom(r)} />
-                ))}
+              <div className="mt-7">
+                <label className={S.label} htmlFor="bf-rooms">Room names</label>
+                <input
+                  className={S.input}
+                  id="bf-rooms"
+                  type="text"
+                  autoFocus
+                  placeholder="e.g. Living room, Primary bedroom, Kitchen..."
+                  value={A.rooms[0] || ''}
+                  onChange={e => setA(a => ({...a, rooms: e.target.value ? [e.target.value] : []}))}
+                  onKeyDown={e => { if (e.key === 'Enter' && A.rooms[0]?.trim()) go5b(); }}
+                />
               </div>
-              {A.rooms.includes('Other') && (
-                <div className="mt-3">
-                  <input className={S.input} type="text" placeholder="Which rooms?" value={A.rooms.filter(r=>r!=='Other').join(', ')} readOnly />
-                </div>
-              )}
-              <NavRow onNext={go5b} nextDisabled={A.rooms.length < 2} />
+              <NavRow onNext={go5b} nextDisabled={!A.rooms[0]?.trim()} />
             </>
           )}
 
