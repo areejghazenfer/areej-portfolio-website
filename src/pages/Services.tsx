@@ -279,14 +279,16 @@ const Services = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
-                className="font-body text-base md:text-lg py-5 border-t border-background/20"
-                style={{
-                  textDecoration: "line-through",
-                  textDecorationColor: "#C9956A",
-                  textDecorationThickness: "2.5px",
-                }}
+                className="font-body text-base md:text-lg py-5 border-t border-background/20 group cursor-default"
               >
-                {item}
+                <span
+                  className="transition-all duration-300"
+                  style={{ textDecorationColor: "#C9956A", textDecorationThickness: "2.5px" }}
+                  onMouseEnter={e => (e.currentTarget.style.textDecoration = "line-through")}
+                  onMouseLeave={e => (e.currentTarget.style.textDecoration = "none")}
+                >
+                  {item}
+                </span>
               </motion.p>
             ))}
           </div>
