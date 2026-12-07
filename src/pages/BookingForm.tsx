@@ -191,7 +191,6 @@ export default function BookingForm() {
   const S = {
     wrap: 'min-h-screen bg-background pt-24 pb-16',
     inner: 'max-w-xl mx-auto px-6',
-    stepNo: 'block text-[11px] tracking-[.12em] uppercase text-muted-foreground mb-9',
     qHead: 'font-display text-3xl md:text-4xl font-light leading-tight mb-2',
     qHint: 'text-[13px] text-muted-foreground leading-relaxed mb-6',
     label: 'block text-[11px] tracking-[.1em] uppercase text-muted-foreground mb-2',
@@ -244,7 +243,6 @@ export default function BookingForm() {
           {/* ── Step 1: Name ─────────────────────────────────────────────── */}
           {screen === 's1' && (
             <>
-              <span className={S.stepNo}>Step 1 of 10</span>
               <div className="mb-12">
                 <h1 className="font-display text-[clamp(28px,6vw,42px)] font-light leading-tight mb-3">Book your free 20-minute intro call.</h1>
                 <p className="text-sm font-light text-muted-foreground leading-relaxed">A few quick questions so I can come to the call prepared. Takes about 2 minutes.</p>
@@ -269,7 +267,6 @@ export default function BookingForm() {
           {/* ── Step 2: Contact ───────────────────────────────────────────── */}
           {screen === 's2' && (
             <>
-              <span className={S.stepNo}>Step 2 of 10</span>
               <h2 className={S.qHead}>How can I reach you?</h2>
               <div className="mt-6 space-y-5">
                 <div>
@@ -290,7 +287,6 @@ export default function BookingForm() {
           {/* ── Step 3: Address ───────────────────────────────────────────── */}
           {screen === 's3' && (
             <>
-              <span className={S.stepNo}>Step 3 of 10</span>
               <h2 className={S.qHead}>Where is your home?</h2>
               <div className="mt-6">
                 <label className={S.label} htmlFor="bf-addr">Address</label>
@@ -304,7 +300,6 @@ export default function BookingForm() {
           {/* ── Step 4: Scope ─────────────────────────────────────────────── */}
           {screen === 's4' && (
             <>
-              <span className={S.stepNo}>Step 4 of 10</span>
               <h2 className={S.qHead}>Is this for one room or multiple rooms?</h2>
               <div className="flex flex-col gap-2.5 mt-7">
                 <Card label="One room" selected={A.scope==='one'} onClick={()=>pickScope('one')} />
@@ -317,7 +312,6 @@ export default function BookingForm() {
           {/* ── Step 5a: Single room ──────────────────────────────────────── */}
           {screen === 's5a' && (
             <>
-              <span className={S.stepNo}>Step 5 of 10</span>
               <h2 className={S.qHead}>Which room?</h2>
               <div className="mt-7">
                 <label className={S.label} htmlFor="bf-room">Room name</label>
@@ -340,7 +334,6 @@ export default function BookingForm() {
           {/* ── Step 5b: Multiple rooms ───────────────────────────────────── */}
           {screen === 's5b' && (
             <>
-              <span className={S.stepNo}>Step 5 of 10</span>
               <h2 className={S.qHead}>Which rooms?</h2>
               <p className={S.qHint}>Select at least two.</p>
               <div className="flex flex-col gap-2.5">
@@ -360,7 +353,6 @@ export default function BookingForm() {
           {/* ── Step 6: Change type ───────────────────────────────────────── */}
           {screen === 's6' && (
             <>
-              <span className={S.stepNo}>Step 6 of 10</span>
               <h2 className={S.qHead}>What kind of change are you looking for?</h2>
               <div className="flex flex-col gap-2.5 mt-7">
                 <Card label="Full redesign" desc="New layout, furniture, lighting, and finishes. The room starts over." selected={A.changeType==='Full redesign'} onClick={()=>pickChange('Full redesign')} />
@@ -374,7 +366,6 @@ export default function BookingForm() {
           {/* ── Step 7a: Budget (one room) ────────────────────────────────── */}
           {screen === 's7a' && (
             <>
-              <span className={S.stepNo}>Step 7 of 10</span>
               <h2 className={S.qHead}>What's your budget for the room?</h2>
               <p className={S.qHint}>Include furniture and any built-ins or construction. Don't include the design fee.</p>
               <div className="flex flex-col gap-2.5">
@@ -389,7 +380,6 @@ export default function BookingForm() {
           {/* ── Step 7b: Budget (multiple rooms) ─────────────────────────── */}
           {screen === 's7b' && (
             <>
-              <span className={S.stepNo}>Step 7 of 10</span>
               <h2 className={S.qHead}>What's your total budget for these rooms?</h2>
               <p className={S.qHint}>Include furniture and any built-ins or construction across all rooms. Don't include the design fee.</p>
               <div className="flex flex-col gap-2.5">
@@ -404,7 +394,6 @@ export default function BookingForm() {
           {/* ── Step 8: Timeline ─────────────────────────────────────────── */}
           {screen === 's8' && (
             <>
-              <span className={S.stepNo}>Step 8 of 10</span>
               <h2 className={S.qHead}>How soon do you want to get started?</h2>
               <p className={S.qHint}>Design takes at least a month before anything is ordered.</p>
               <div className="flex flex-col gap-2.5">
@@ -419,7 +408,6 @@ export default function BookingForm() {
           {/* ── Step 9: How heard ─────────────────────────────────────────── */}
           {screen === 's9' && (
             <>
-              <span className={S.stepNo}>Step 9 of 10</span>
               <h2 className={S.qHead}>How did you hear about Sillage?</h2>
               <div className="flex flex-col gap-2.5 mt-7">
                 {['Instagram','Facebook group','Friend or family referral','Google search','Other'].map(h=>(
@@ -441,7 +429,6 @@ export default function BookingForm() {
           {/* ── Step 10: Notes ────────────────────────────────────────────── */}
           {screen === 's10' && (
             <>
-              <span className={S.stepNo}>Step 10 of 10</span>
               <h2 className={S.qHead}>Anything you'd like me to know before we talk?</h2>
               <p className={S.qHint}>Optional — a move-in date, an event you're hosting, or what isn't working now.</p>
               <textarea
@@ -460,7 +447,6 @@ export default function BookingForm() {
           {/* ── Confirmation ──────────────────────────────────────────────── */}
           {screen === 'confirm' && (
             <>
-              <span className={S.stepNo}>Done</span>
               <h2 className="font-display text-[clamp(26px,5vw,38px)] font-light leading-tight mb-4">Thanks, {A.firstName}. Pick a time below.</h2>
               <p className="text-[15px] font-light text-muted-foreground leading-relaxed mb-12">I'll review your answers before we talk so we can make the most of 20 minutes.</p>
               {/* Replace the href below with your Calendly or Acuity link */}
