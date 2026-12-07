@@ -8,8 +8,6 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import heroImg1 from "@/assets/project1-images/LIVING ROOM UPDATED.png";
-import heroImg2 from "@/assets/project7-images I Dont Want To Hear It/3 Shortened Brass Light Over Abstract Art.png";
-import heroImg3 from "@/assets/services-moodboard.webp";
 import idwthiCover from "@/assets/project7-images I Dont Want To Hear It/1 Warm Oak Built-In with Arched Shelves.png";
 
 const steps = [
@@ -227,28 +225,6 @@ const Services = () => {
             </motion.div>
           </div>
 
-          {/* Right image grid placeholder */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex-1 min-w-0 basis-[400px] flex flex-col gap-3"
-          >
-            {/* Living room — full width, natural aspect ratio, no crop */}
-            <div className="w-full overflow-hidden">
-              <img src={heroImg1} alt="" className="w-full h-auto block" />
-            </div>
-            <div className="flex gap-3">
-              {/* Brass light — square, no crop */}
-              <div className="flex-1 overflow-hidden">
-                <img src={heroImg2} alt="" className="w-full h-auto block" />
-              </div>
-              {/* Moodboard — cropped to match brass light height */}
-              <div className="flex-1 overflow-hidden">
-                <img src={heroImg3} alt="" className="w-full h-full object-cover object-center" />
-              </div>
-            </div>
-          </motion.div>
         </div>
       </section>
 
