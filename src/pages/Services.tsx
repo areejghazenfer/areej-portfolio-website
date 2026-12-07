@@ -592,7 +592,7 @@ const Services = () => {
       </section>
 
       {/* ── Get started ───────────────────────────────── */}
-      <section id="start" style={{ backgroundColor: "#6C2915" }}>
+      <section id="start" style={{ backgroundColor: "#6C2915" }} className="mt-20 md:mt-32">
         <div className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24 py-24 md:py-32 flex flex-col items-center text-center gap-7">
           <motion.p
             initial={{ opacity: 0, y: 12 }}
