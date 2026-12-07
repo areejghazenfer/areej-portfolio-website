@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 
 const navLinks = [
   { label: "Work", path: "/work" },
+  { label: "Services", path: "/services" },
   { label: "About", path: "/about" },
   { label: "Contact", path: "/contact" },
 ];
@@ -20,7 +21,7 @@ const Navbar = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-sm border-b border-border/40">
       <nav className="flex items-center justify-between px-6 md:px-12 py-5">
         <Link to="/" onClick={() => window.scrollTo(0, 0)} className="font-display text-xl md:text-2xl font-light tracking-ultra-wide uppercase">
-          Areej Ghazenfer
+          {location.pathname === '/services' ? 'Sillage Interiors' : 'Areej Ghazenfer'}
         </Link>
 
         {/* Desktop nav */}
