@@ -252,7 +252,7 @@ const Services = () => {
         </div>
       </section>
 
-      {/* ── What you won't have to do ─────────────────── */}
+      {/* ── Never Handle This Again ─────────────────── */}
       <section className="bg-foreground text-background">
         <div className="max-w-[1200px] mx-auto px-6 md:px-16 lg:px-24 py-20 md:py-28">
           <motion.h2
@@ -262,7 +262,7 @@ const Services = () => {
             transition={{ duration: 0.6 }}
             className="font-display font-light text-3xl md:text-4xl lg:text-5xl leading-tight mb-12"
           >
-            What you won't have to do
+            Never Handle This Again
           </motion.h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10">
             {[
