@@ -211,7 +211,7 @@ const Services = () => {
               className="flex flex-wrap gap-4 items-center"
             >
               <Link
-                to="/contact"
+                to="/book"
                 className="inline-flex items-center min-h-[48px] px-7 bg-foreground text-background font-body text-xs tracking-widest uppercase hover:bg-primary transition-colors duration-300"
               >
                 Book your free 20-minute intro call
@@ -407,7 +407,7 @@ const Services = () => {
                 room for my portfolio and you share a short review.
               </p>
               <Link
-                to="/contact"
+                to="/book"
                 className="self-start mt-2 inline-flex items-center min-h-[46px] px-6 border border-background/40 font-body text-xs tracking-widest uppercase text-background hover:bg-background hover:text-foreground transition-colors duration-300"
               >
                 Book your free 20-minute intro call
@@ -598,7 +598,7 @@ const Services = () => {
             transition={{ duration: 0.5, delay: 0.16 }}
           >
             <Link
-              to="/contact"
+              to="/book"
               className="inline-flex items-center min-h-[52px] px-8 border border-white/40 font-body text-xs tracking-widest uppercase text-white hover:bg-white hover:text-foreground transition-colors duration-300"
             >
               Book your free 20-minute intro call
@@ -611,3 +611,4 @@ const Services = () => {
 };
 
 export default Services;
+
