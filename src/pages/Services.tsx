@@ -175,7 +175,7 @@ const Services = () => {
       <section className="pt-24 md:pt-32 px-6 md:px-16 lg:px-24 pb-20 md:pb-28">
         <div className="max-w-[1200px] mx-auto flex flex-wrap gap-14 items-center">
           {/* Left copy */}
-          <div className="flex-1 min-w-0 basis-[480px]">
+          <div className="flex-1 min-w-0 basis-[480px] flex flex-col">
             <motion.p
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -202,6 +202,7 @@ const Services = () => {
               Virginia, for homeowners who want a fully designed room, start to
               finish.
             </motion.p>
+            <div className="flex-1" />
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -241,12 +242,9 @@ const Services = () => {
                   [Detail]
                 </span>
               </div>
-              <div className="flex-1 bg-foreground text-background p-5 flex flex-col justify-end">
-                <span className="font-display text-4xl font-light leading-none">
-                  10–20%
-                </span>
-                <span className="font-body text-[11px] text-background/60 mt-1.5 leading-snug">
-                  off retail with my full trade discount
+              <div className="flex-1 bg-secondary flex items-end p-3">
+                <span className="font-body text-[10px] tracking-widest uppercase text-muted-foreground">
+                  [Trade showroom]
                 </span>
               </div>
             </div>
@@ -284,8 +282,8 @@ const Services = () => {
                 className="font-body text-base md:text-lg py-5 border-t border-background/20"
                 style={{
                   textDecoration: "line-through",
-                  textDecorationColor: "#A88B6C",
-                  textDecorationThickness: "1.5px",
+                  textDecorationColor: "#C9956A",
+                  textDecorationThickness: "2.5px",
                 }}
               >
                 {item}
@@ -568,24 +566,26 @@ const Services = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="max-w-2xl"
+            className="grid grid-cols-1 md:grid-cols-2 gap-x-14"
           >
-            <Accordion type="single" collapsible>
-              {faqs.map((faq, i) => (
-                <AccordionItem
-                  key={i}
-                  value={`faq-${i}`}
-                  className="border-t border-border border-b-0"
-                >
-                  <AccordionTrigger className="font-body text-sm text-left py-5 hover:no-underline hover:text-foreground/80 tracking-wide font-normal">
-                    {faq.q}
-                  </AccordionTrigger>
-                  <AccordionContent className="font-body text-xs md:text-sm text-muted-foreground leading-relaxed pb-5">
-                    {faq.a}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            {[faqs.slice(0, Math.ceil(faqs.length / 2)), faqs.slice(Math.ceil(faqs.length / 2))].map((col, ci) => (
+              <Accordion key={ci} type="single" collapsible>
+                {col.map((faq, i) => (
+                  <AccordionItem
+                    key={i}
+                    value={`faq-${ci}-${i}`}
+                    className="border-t border-border border-b-0"
+                  >
+                    <AccordionTrigger className="font-body text-sm text-left py-5 hover:no-underline hover:text-foreground/80 tracking-wide font-normal">
+                      {faq.q}
+                    </AccordionTrigger>
+                    <AccordionContent className="font-body text-xs md:text-sm text-muted-foreground leading-relaxed pb-5">
+                      {faq.a}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            ))}
           </motion.div>
         </div>
       </section>
