@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, Fragment } from 'react';
+import { Phone, MapPin, FileText, Layers, List, Package, Camera } from 'lucide-react';
 
 interface Answers {
   firstName: string; lastName: string;
@@ -16,6 +17,16 @@ interface Answers {
 type ScreenId = 's1'|'s2'|'s3'|'s4'|'s5a'|'s5b'|'s6'|'s7a'|'s7b'|'s8'|'s9'|'s10'|'confirm';
 
 
+
+const PROCESS_STEPS = [
+  { Icon: Phone,    label: 'Intro call',    meta: '20 min · free', items: ["We talk about your room, goals, and budget", "See if we're a fit"] },
+  { Icon: MapPin,   label: 'Consultation',  meta: '1 hour',        items: ['Site visit, measurements, and photos', 'Walk through how you use the space and identify where design can help'] },
+  { Icon: FileText, label: 'Agreement',     meta: null,            items: ['You receive a proposal and sign the design agreement', '50% of the design fee is due to begin'] },
+  { Icon: Layers,   label: 'Design',        meta: null,            items: ['Layout options', 'Design concept and mood board', 'See your room in renders before you buy anything', 'You review and approve before anything is ordered'] },
+  { Icon: List,     label: 'Shopping list', meta: null,            items: ['A complete list of every item, with size, finish, quantity, and where to buy it'] },
+  { Icon: Package,  label: 'Ordering',      meta: null,            items: ['I place every order and track it until delivery', 'You get my full trade discount, typically 10–20% off retail'] },
+  { Icon: Camera,   label: 'Styling',       meta: null,            items: ['I style the room and photograph the finished space', 'Any piece you love is available to purchase'] },
+];
 
 const BLANK: Answers = {firstName:'',lastName:'',email:'',phone:'',address:'',scope:'',room:'',rooms:[],changeType:'',budget:'',timeline:'',howHeard:'',howHeardOther:'',notes:''};
 
@@ -52,6 +63,8 @@ export default function BookingForm() {
   const [animKey, setAnimKey] = useState(0);
   const [errs, setErrs] = useState<Record<string,string>>({});
   const [submitStatus, setSubmitStatus] = useState<'idle'|'sending'|'error'>('idle');
+  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
+  const [pinnedStep, setPinnedStep] = useState<number | null>(null);
   const roomInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { document.title = 'Book Your Intro Call — Sillage Interiors'; return () => { document.title = 'Areej Ghazenfer — Portfolio'; }; }, []);
@@ -230,7 +243,7 @@ export default function BookingForm() {
         <div className="h-full bg-primary transition-[width] duration-500 ease-out" style={{width:`${progress}%`}} />
       </div>
 
-      <div className={S.wrap}>
+      {screen !== 'confirm' && <div className={S.wrap}>
         <div className={S.inner} key={animKey} style={animStyle}>
 
           {/* ── Step 1: Name ─────────────────────────────────────────────── */}
@@ -446,19 +459,72 @@ export default function BookingForm() {
             </>
           )}
 
-          {/* ── Confirmation ──────────────────────────────────────────────── */}
-          {screen === 'confirm' && (
-            <>
-              <h2 className="font-display text-[clamp(26px,5vw,38px)] font-light leading-tight mb-4">Thank you, {A.firstName}.</h2>
-              <p className="text-[15px] font-light text-muted-foreground leading-relaxed mb-6">Your answers have been sent to the studio. I'll review them and reach out within 48 hours to schedule your free intro call.</p>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Questions in the meantime? Email <a href="mailto:aghazenfer1@gmail.com" className="underline underline-offset-2">aghazenfer1@gmail.com</a>.
-              </p>
-            </>
-          )}
-
         </div>
-      </div>
+      </div>}
+
+      {screen === 'confirm' && (
+        <div className="min-h-screen bg-background flex flex-col items-center justify-center py-24 px-6">
+          <div className="w-full max-w-3xl mx-auto" key={animKey} style={animStyle}>
+            <h2 className="font-display text-[clamp(28px,5vw,42px)] font-light leading-tight mb-5 text-center">
+              Thank you, {A.firstName}.
+            </h2>
+            <p className="text-[15px] font-light text-muted-foreground leading-relaxed text-center mb-16">
+              Your answers have been sent to the studio. I'll review them and reach out within 48 hours to schedule your free intro call.
+            </p>
+
+            {/* What happens next — horizontal timeline */}
+            <p className="font-body text-[11px] tracking-[.12em] uppercase text-muted-foreground mb-10 text-center">What happens next</p>
+            <div className="flex items-start overflow-x-auto pb-6">
+              {PROCESS_STEPS.map((step, i) => (
+                <Fragment key={i}>
+                  <div
+                    className="relative flex flex-col items-center flex-shrink-0"
+                    style={{ minWidth: '72px' }}
+                    onMouseEnter={() => setHoveredStep(i)}
+                    onMouseLeave={() => setHoveredStep(null)}
+                  >
+                    {/* Tooltip */}
+                    {(hoveredStep === i || pinnedStep === i) && (
+                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-52 bg-foreground text-background p-4 z-50 text-left pointer-events-none">
+                        <p className="font-body text-[11px] font-normal tracking-widest uppercase mb-1.5">{step.label}</p>
+                        {step.meta && <p className="font-body text-[11px] text-primary/70 mb-2">{step.meta}</p>}
+                        {step.items.map((item, j) => (
+                          <p key={j} className="font-body text-[11px] font-light leading-relaxed opacity-70 mt-1">{item}</p>
+                        ))}
+                      </div>
+                    )}
+                    {/* Circle */}
+                    <button
+                      onClick={() => setPinnedStep(p => p === i ? null : i)}
+                      className={`w-10 h-10 rounded-full border-[1.5px] flex items-center justify-center transition-all duration-200 ${
+                        i === 0
+                          ? 'bg-primary border-primary text-background'
+                          : (pinnedStep === i || hoveredStep === i)
+                          ? 'border-primary text-primary'
+                          : 'border-border text-muted-foreground'
+                      }`}
+                    >
+                      <step.Icon size={15} strokeWidth={1.5} />
+                    </button>
+                    {/* Label */}
+                    <span className="font-body text-[9px] tracking-wide uppercase text-muted-foreground mt-2 text-center leading-tight" style={{ maxWidth: '64px' }}>
+                      {step.label}
+                    </span>
+                  </div>
+                  {i < PROCESS_STEPS.length - 1 && (
+                    <div className="h-px bg-border flex-1 mt-5 mx-1" style={{ minWidth: '8px' }} />
+                  )}
+                </Fragment>
+              ))}
+            </div>
+
+            <p className="text-xs text-muted-foreground mt-12 leading-relaxed text-center">
+              Questions? Email{' '}
+              <a href="mailto:aghazenfer1@gmail.com" className="underline underline-offset-2">aghazenfer1@gmail.com</a>.
+            </p>
+          </div>
+        </div>
+      )}
     </>
   );
 }
