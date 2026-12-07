@@ -173,7 +173,7 @@ const Services = () => {
     <main>
       {/* ── Hero ──────────────────────────────────────── */}
       <section className="pt-24 md:pt-32 px-6 md:px-16 lg:px-24 pb-20 md:pb-28">
-        <div className="max-w-[1200px] mx-auto flex flex-wrap gap-14 items-center">
+        <div className="max-w-[1200px] mx-auto flex flex-wrap gap-14 items-stretch">
           {/* Left copy */}
           <div className="flex-1 min-w-0 basis-[480px] flex flex-col">
             <motion.p
