@@ -447,19 +447,10 @@ export default function BookingForm() {
           {/* ── Confirmation ──────────────────────────────────────────────── */}
           {screen === 'confirm' && (
             <>
-              <h2 className="font-display text-[clamp(26px,5vw,38px)] font-light leading-tight mb-4">Thanks, {A.firstName}. Pick a time below.</h2>
-              <p className="text-[15px] font-light text-muted-foreground leading-relaxed mb-12">I'll review your answers before we talk so we can make the most of 20 minutes.</p>
-              {/* Replace the href below with your Calendly or Acuity link */}
-              <a
-                href="https://calendly.com/sillageinteriors/intro-call"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block px-9 py-4 bg-foreground text-background text-[11px] tracking-[.13em] uppercase font-normal hover:bg-primary transition-colors"
-              >
-                Book your time →
-              </a>
-              <p className="text-xs text-muted-foreground mt-5 leading-relaxed">
-                Your answers have been sent to the studio. Email <a href="mailto:aghazenfer1@gmail.com" className="underline underline-offset-2">aghazenfer1@gmail.com</a> if you have questions before the call.
+              <h2 className="font-display text-[clamp(26px,5vw,38px)] font-light leading-tight mb-4">Thank you, {A.firstName}.</h2>
+              <p className="text-[15px] font-light text-muted-foreground leading-relaxed mb-6">Your answers have been sent to the studio. I'll review them and reach out within 48 hours to schedule your free intro call.</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Questions in the meantime? Email <a href="mailto:aghazenfer1@gmail.com" className="underline underline-offset-2">aghazenfer1@gmail.com</a>.
               </p>
             </>
           )}
