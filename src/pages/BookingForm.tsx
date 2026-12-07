@@ -25,7 +25,7 @@ const PROCESS_STEPS = [
   { Icon: Layers,   label: 'Design',        meta: null,            items: ['Layout options', 'Design concept and mood board', 'See your room in renders before you buy anything', 'You review and approve before anything is ordered'] },
   { Icon: List,     label: 'Shopping list', meta: null,            items: ['A complete list of every item, with size, finish, quantity, and where to buy it'] },
   { Icon: Package,  label: 'Ordering',      meta: null,            items: ['I place every order and track it until delivery', 'You get my full trade discount, typically 10–20% off retail'] },
-  { Icon: Camera,   label: 'Styling',       meta: null,            items: ['I style the room and photograph the finished space', 'Any piece you love is available to purchase'] },
+  { Icon: Camera,   label: 'Staging',       meta: null,            items: ['I style the room and photograph the finished space', 'Any piece you love is available to purchase'] },
 ];
 
 const BLANK: Answers = {firstName:'',lastName:'',email:'',phone:'',address:'',scope:'',room:'',rooms:[],changeType:'',budget:'',timeline:'',howHeard:'',howHeardOther:'',notes:''};
@@ -63,8 +63,6 @@ export default function BookingForm() {
   const [animKey, setAnimKey] = useState(0);
   const [errs, setErrs] = useState<Record<string,string>>({});
   const [submitStatus, setSubmitStatus] = useState<'idle'|'sending'|'error'>('idle');
-  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
-  const [pinnedStep, setPinnedStep] = useState<number | null>(null);
   const roomInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => { document.title = 'Book Your Intro Call — Sillage Interiors'; return () => { document.title = 'Areej Ghazenfer — Portfolio'; }; }, []);
@@ -195,8 +193,8 @@ export default function BookingForm() {
 
   // ── Shared style helpers ──────────────────────────────────────────────────
   const S = {
-    wrap: 'min-h-screen bg-background pt-24 pb-16',
-    inner: 'max-w-xl mx-auto px-6',
+    wrap: 'min-h-screen bg-background flex items-center justify-center px-6 pt-[72px] pb-12',
+    inner: 'w-full max-w-xl',
     qHead: 'font-display text-3xl md:text-4xl font-light leading-tight mb-2',
     qHint: 'text-[13px] text-muted-foreground leading-relaxed mb-6',
     label: 'block text-[11px] tracking-[.1em] uppercase text-muted-foreground mb-2',
@@ -478,35 +476,16 @@ export default function BookingForm() {
               {PROCESS_STEPS.map((step, i) => (
                 <Fragment key={i}>
                   <div
-                    className="relative flex flex-col items-center flex-shrink-0"
+                    className="flex flex-col items-center flex-shrink-0"
                     style={{ minWidth: '72px' }}
-                    onMouseEnter={() => setHoveredStep(i)}
-                    onMouseLeave={() => setHoveredStep(null)}
                   >
-                    {/* Tooltip */}
-                    {(hoveredStep === i || pinnedStep === i) && (
-                      <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-52 bg-foreground text-background p-4 z-50 text-left pointer-events-none">
-                        <p className="font-body text-[11px] font-normal tracking-widest uppercase mb-1.5">{step.label}</p>
-                        {step.meta && <p className="font-body text-[11px] text-primary/70 mb-2">{step.meta}</p>}
-                        {step.items.map((item, j) => (
-                          <p key={j} className="font-body text-[11px] font-light leading-relaxed opacity-70 mt-1">{item}</p>
-                        ))}
-                      </div>
-                    )}
-                    {/* Circle */}
-                    <button
-                      onClick={() => setPinnedStep(p => p === i ? null : i)}
-                      className={`w-10 h-10 rounded-full border-[1.5px] flex items-center justify-center transition-all duration-200 ${
-                        i === 0
-                          ? 'bg-primary border-primary text-background'
-                          : (pinnedStep === i || hoveredStep === i)
-                          ? 'border-primary text-primary'
-                          : 'border-border text-muted-foreground'
-                      }`}
-                    >
+                    <div className={`w-10 h-10 rounded-full border-[1.5px] flex items-center justify-center ${
+                      i === 0
+                        ? 'bg-primary border-primary text-background'
+                        : 'border-border text-muted-foreground'
+                    }`}>
                       <step.Icon size={15} strokeWidth={1.5} />
-                    </button>
-                    {/* Label */}
+                    </div>
                     <span className="font-body text-[9px] tracking-wide uppercase text-muted-foreground mt-2 text-center leading-tight" style={{ maxWidth: '64px' }}>
                       {step.label}
                     </span>
