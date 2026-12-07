@@ -7,6 +7,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import heroImg1 from "@/assets/project1-images/LIVING ROOM UPDATED.png";
+import heroImg2 from "@/assets/project7-images I Dont Want To Hear It/3 Shortened Brass Light Over Abstract Art.png";
+import heroImg3 from "@/assets/project7-images I Dont Want To Hear It/2 Warm Oak Built-In with Magazine Display.png";
+import idwthiCover from "@/assets/project7-images I Dont Want To Hear It/1 Warm Oak Built-In with Arched Shelves.png";
 
 const steps = [
   {
@@ -230,21 +234,15 @@ const Services = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="flex-1 min-w-0 basis-[400px] grid grid-cols-5 gap-3"
           >
-            <div className="col-span-3 h-[420px] bg-secondary flex items-end p-4">
-              <span className="font-body text-[10px] tracking-widest uppercase text-muted-foreground">
-                [Bedroom redesign]
-              </span>
+            <div className="col-span-3 h-[480px] overflow-hidden">
+              <img src={heroImg1} alt="" className="w-full h-full object-cover" />
             </div>
             <div className="col-span-2 flex flex-col gap-3">
-              <div className="h-[240px] bg-card flex items-end p-3">
-                <span className="font-body text-[10px] tracking-widest uppercase text-muted-foreground">
-                  [Detail]
-                </span>
+              <div className="flex-1 overflow-hidden">
+                <img src={heroImg2} alt="" className="w-full h-full object-cover object-top" />
               </div>
-              <div className="flex-1 bg-secondary flex items-end p-3">
-                <span className="font-body text-[10px] tracking-widest uppercase text-muted-foreground">
-                  [Trade showroom]
-                </span>
+              <div className="flex-1 overflow-hidden">
+                <img src={heroImg3} alt="" className="w-full h-full object-cover" />
               </div>
             </div>
           </motion.div>
@@ -515,8 +513,8 @@ const Services = () => {
           </motion.h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {[
-              { label: "Bedroom redesign", slug: "/work" },
-              { label: "ADU project", slug: "/work" },
+              { label: "I Don't Want To Hear It", slug: "/work/i-dont-want-to-hear-it", image: idwthiCover },
+              { label: "The Adaptive Frame", slug: "/work/the-adaptive-frame", image: heroImg1 },
             ].map((project, i) => (
               <motion.div
                 key={i}
@@ -529,10 +527,12 @@ const Services = () => {
                   to={project.slug}
                   className="group flex flex-col gap-4 no-underline"
                 >
-                  <div className="h-[380px] bg-secondary flex items-center justify-center overflow-hidden">
-                    <span className="font-body text-[10px] tracking-widest uppercase text-muted-foreground">
-                      [{project.label} image]
-                    </span>
+                  <div className="h-[380px] overflow-hidden">
+                    <img
+                      src={project.image}
+                      alt={project.label}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
                   </div>
                   <div className="flex justify-between items-baseline">
                     <span className="font-display font-light text-2xl">
