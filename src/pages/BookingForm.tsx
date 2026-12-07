@@ -261,6 +261,13 @@ export default function BookingForm() {
                 </div>
               </div>
               <NavRow onNext={go1} nextDisabled={!A.firstName.trim()||!A.lastName.trim()} onBack={false} />
+              <button
+                type="button"
+                onClick={() => setA({firstName:'Test',lastName:'User',email:'test@example.com',phone:'7035550100',address:'123 Main St, Leesburg, VA 20175',scope:'one',room:'Living room',rooms:[],changeType:'Full redesign',budget:'$30,000 to $60,000',timeline:"I'm ready to start now",howHeard:'Instagram',howHeardOther:'',notes:''})}
+                className="mt-6 text-[11px] text-muted-foreground/40 hover:text-muted-foreground transition-colors"
+              >
+                Fill test data
+              </button>
             </>
           )}
 
